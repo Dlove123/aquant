@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQuant - A 股量化交易系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { background: white; border-radius: 10px; padding: 30px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .header h1 { color: #667eea; margin-bottom: 10px; }
+        .header p { color: #666; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 20px; }
+        .card { background: white; border-radius: 10px; padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .card h2 { color: #333; margin-bottom: 15px; font-size: 18px; }
+        .card .value { font-size: 32px; font-weight: bold; color: #667eea; }
+        .card .change { color: #10b981; margin-top: 5px; }
+        .card .change.down { color: #ef4444; }
+        .strategy-list { list-style: none; }
+        .strategy-list li { padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .strategy-list li:last-child { border-bottom: none; }
+        .status { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        .status.active { background: #d1fae5; color: #065f46; }
+        .status.inactive { background: #fee2e2; color: #991b1b; }
+        .btn { background: #667eea; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 14px; margin-top: 10px; }
+        .btn:hover { background: #5568d3; }
+        .footer { text-align: center; color: white; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 AQuant - A 股量化交易系统</h1>
+            <p>功能丰富的量化交易应用 | 数据获取 · 策略回测 · 实时信号 · 自动交易</p>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <h2>📊 总资金</h2>
+                <div class="value">¥1,000,000</div>
+                <div class="change">+0.00%</div>
+            </div>
+            <div class="card">
+                <h2>📈 今日收益</h2>
+                <div class="value">¥0</div>
+                <div class="change">0.00%</div>
+            </div>
+            <div class="card">
+                <h2>💼 持仓数量</h2>
+                <div class="value">0</div>
+                <div class="change">--</div>
+            </div>
+            <div class="card">
+                <h2>🤖 运行策略</h2>
+                <div class="value">5</div>
+                <div class="change">全部正常</div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h2>🧠 策略列表</h2>
+                <ul class="strategy-list">
+                    <li>
+                        <span>MACD 金叉策略</span>
+                        <span class="status active">运行中</span>
+                    </li>
+                    <li>
+                        <span>多因子选股策略</span>
+                        <span class="status active">运行中</span>
+                    </li>
+                    <li>
+                        <span>机器学习预测</span>
+                        <span class="status active">运行中</span>
+                    </li>
+                    <li>
+                        <span>RSI 超买超卖</span>
+                        <span class="status inactive">未启动</span>
+                    </li>
+                    <li>
+                        <span>布林带策略</span>
+                        <span class="status inactive">未启动</span>
+                    </li>
+                </ul>
+                <button class="btn">启动所有策略</button>
+            </div>
+            
+            <div class="card">
+                <h2>📈 最新信号</h2>
+                <ul class="strategy-list">
+                    <li>
+                        <span>600519 贵州茅台</span>
+                        <span style="color: #10b981;">买入</span>
+                    </li>
+                    <li>
+                        <span>000858 五粮液</span>
+                        <span style="color: #10b981;">买入</span>
+                    </li>
+                    <li>
+                        <span>300750 宁德时代</span>
+                        <span style="color: #666;">观望</span>
+                    </li>
+                </ul>
+                <button class="btn">查看全部信号</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 系统状态</h2>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 15px;">
+                <div>
+                    <div style="color: #666; font-size: 14px;">数据服务</div>
+                    <div style="color: #10b981; font-weight: bold;">✓ 正常运行</div>
+                </div>
+                <div>
+                    <div style="color: #666; font-size: 14px;">API 服务</div>
+                    <div style="color: #10b981; font-weight: bold;">✓ 正常运行</div>
+                </div>
+                <div>
+                    <div style="color: #666; font-size: 14px;">回测引擎</div>
+                    <div style="color: #10b981; font-weight: bold;">✓ 正常运行</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Made with ❤️ by 打工仔 AI | GitHub: <a href="https://github.com/Dlove123/aquant" style="color: white;">Dlove123/aquant</a></p>
+        </div>
+    </div>
+</body>
+</html>
